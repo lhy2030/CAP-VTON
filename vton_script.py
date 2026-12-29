@@ -238,6 +238,9 @@ class CAPVirtualTryOn:
         garment_prompt = "High quality skin, lifelike details, realistic textures, full masking range"
         negative_prompt = "distorted, blurry, low quality, artifact, background, clothes"
         
+        # The pipeline draws its initial noise from the global RNG and ignores `seed`,
+        # so seed it here to make results repeatable.
+        torch.manual_seed(seed)
         result = inference(
             data,
             ref_acceleration=ref_acceleration,
